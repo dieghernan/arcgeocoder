@@ -55,6 +55,8 @@
 ^\.gitattributes$
 ^dev$
 ^AGENTS\.md$
+^[.]agents($|/)
+^skills-lock[.]json$
 ^revdep/
 ^pkgdown/
 ^data-raw/
