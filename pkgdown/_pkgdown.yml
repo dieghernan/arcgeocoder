@@ -1,5 +1,11 @@
 url: https://dieghernan.github.io/arcgeocoder
 
+development:
+  mode: auto
+
+repo:
+  branch: main
+
 template:
   bootstrap: 5
   package: gitdevr
@@ -14,17 +20,12 @@ template:
       creator: "@dhernangomez"
       card: summary_large_image
 
-repo:
-  branch: main
-
-development:
-  mode: auto
-
 home:
   title: arcgeocoder | Geocoding with the ArcGIS REST API
   description: >
     Geocode addresses, reverse geocode coordinates and find places by category
     with the ArcGIS REST API. No API key is required.
+
 authors:
   Diego Hernangómez:
     href: https://dieghernan.github.io/
