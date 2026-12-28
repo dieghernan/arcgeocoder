@@ -12,9 +12,8 @@
 #' download fails.
 #'
 #' @keywords internal
-#'
-#' @export
 #' @encoding UTF-8
+#' @export
 #'
 #' @examples
 #' \donttest{

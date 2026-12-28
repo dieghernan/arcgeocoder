@@ -68,9 +68,8 @@
 #' @inherit arc_geo references
 #'
 #' @family geocoders
-#'
-#' @export
 #' @encoding UTF-8
+#' @export
 #'
 #' @examplesIf arcgeocoder_check_access()
 #' \donttest{

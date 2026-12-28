@@ -71,9 +71,8 @@
 #' [ArcGIS REST API `reverseGeocode`](`r arcurl("rev")`).
 #'
 #' @family geocoders
-#'
-#' @export
 #' @encoding UTF-8
+#' @export
 #'
 #' @examplesIf arcgeocoder_check_access()
 #' \donttest{
