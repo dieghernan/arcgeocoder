@@ -23,20 +23,18 @@ knitr:
 
 <!-- badges: start -->
 
-[![CRAN
-status](https://www.r-pkg.org/badges/version/arcgeocoder)](https://CRAN.R-project.org/package=arcgeocoder)
-[![CRAN
-results](https://badges.cranchecks.info/worst/arcgeocoder.svg)](https://cran.r-project.org/web/checks/check_results_arcgeocoder.html)
+[![CRAN-status](https://www.r-pkg.org/badges/version/arcgeocoder)](https://CRAN.R-project.org/package=arcgeocoder)
+[![CRAN-results](https://badges.cranchecks.info/worst/arcgeocoder.svg)](https://cran.r-project.org/web/checks/check_results_arcgeocoder.html)
 [![Downloads](https://cranlogs.r-pkg.org/badges/arcgeocoder)](https://CRAN.R-project.org/package=arcgeocoder)
+[![r-universe](https://dieghernan.r-universe.dev/badges/arcgeocoder)](https://dieghernan.r-universe.dev/arcgeocoder)
 [![R-CMD-check](https://github.com/dieghernan/arcgeocoder/actions/workflows/check-full.yaml/badge.svg)](https://github.com/dieghernan/arcgeocoder/actions/workflows/check-full.yaml)
 [![codecov](https://codecov.io/gh/dieghernan/arcgeocoder/graph/badge.svg)](https://app.codecov.io/gh/dieghernan/arcgeocoder)
-[![coveralls](https://coveralls.io/repos/github/dieghernan/arcgeocoder/badge.svg)](https://coveralls.io/github/dieghernan/arcgeocoder)
-[![r-universe](https://dieghernan.r-universe.dev/badges/arcgeocoder)](https://dieghernan.r-universe.dev/arcgeocoder)
-[![CodeFactor](https://www.codefactor.io/repository/github/dieghernan/arcgeocoder/badge)](https://www.codefactor.io/repository/github/dieghernan/arcgeocoder)
+[![DOI](https://img.shields.io/badge/DOI-10.32614/CRAN.package.arcgeocoder-blue)](https://doi.org/10.32614/CRAN.package.arcgeocoder)
 [![Project Status: Active -- The project has reached a stable, usable state and
 is being actively
 developed.](https://www.repostatus.org/badges/latest/active.svg)](https://www.repostatus.org/#active)
-[![DOI](https://img.shields.io/badge/DOI-10.32614/CRAN.package.arcgeocoder-blue)](https://doi.org/10.32614/CRAN.package.arcgeocoder)
+[![coveralls](https://coveralls.io/repos/github/dieghernan/arcgeocoder/badge.svg)](https://coveralls.io/github/dieghernan/arcgeocoder)
+[![CodeFactor](https://www.codefactor.io/repository/github/dieghernan/arcgeocoder/badge)](https://www.codefactor.io/repository/github/dieghernan/arcgeocoder)
 [![status](https://tinyverse.netlify.app/status/arcgeocoder)](https://CRAN.R-project.org/package=arcgeocoder)
 
 <!-- badges: end -->
@@ -58,19 +56,6 @@ functions, which keeps its dependency footprint small.
 The package provides focused interfaces to the `findAddressCandidates` and
 `reverseGeocode` endpoints. It supports single-line addresses, structured
 address components, category filters and reverse geocoding.
-
-## Recommended packages
-
-The following packages provide related geocoding features:
-
-- [**tidygeocoder**](https://jessecambon.github.io/tidygeocoder/)
-  [@R-tidygeocoder] provides an interface to **ArcGIS**, **Nominatim**
-  (**OpenStreetMap**), **Google**, **TomTom**, **Mapbox** and other geocoding
-  services.
-- [**nominatimlite**](https://dieghernan.github.io/nominatimlite/)
-  [@R-nominatimlite] is similar to **arcgeocoder** but uses data from
-  **OpenStreetMap** through the [**Nominatim
-  API**](https://nominatim.org/release-docs/latest/).
 
 ## Installation
 
@@ -261,6 +246,27 @@ ggplot(eiffel_tower_sf) +
   geom_sf(data = food_eiffel_sf, aes(color = Type)) +
   coord_sf(crs = 3035)
 ```
+
+## Recommended packages
+
+The following packages provide related geocoding features:
+
+- [**tidygeocoder**](https://jessecambon.github.io/tidygeocoder/)
+  [@R-tidygeocoder] provides an interface to **ArcGIS**, **Nominatim**
+  (**OpenStreetMap**), **Google**, **TomTom**, **Mapbox** and other geocoding
+  services.
+- [**nominatimlite**](https://dieghernan.github.io/nominatimlite/)
+  [@R-nominatimlite] is similar to **arcgeocoder** but uses data from
+  **OpenStreetMap** through the [**Nominatim
+  API**](https://nominatim.org/release-docs/latest/).
+
+## Contributing
+
+Report bugs in the [issue
+tracker](https://github.com/dieghernan/arcgeocoder/issues) and see the
+[contributing
+guide](https://dieghernan.github.io/arcgeocoder/CONTRIBUTING.html) before
+proposing changes.
 
 ## Citation
 

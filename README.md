@@ -6,20 +6,18 @@
 
 <!-- badges: start -->
 
-[![CRAN
-status](https://www.r-pkg.org/badges/version/arcgeocoder)](https://CRAN.R-project.org/package=arcgeocoder)
-[![CRAN
-results](https://badges.cranchecks.info/worst/arcgeocoder.svg)](https://cran.r-project.org/web/checks/check_results_arcgeocoder.html)
+[![CRAN-status](https://www.r-pkg.org/badges/version/arcgeocoder)](https://CRAN.R-project.org/package=arcgeocoder)
+[![CRAN-results](https://badges.cranchecks.info/worst/arcgeocoder.svg)](https://cran.r-project.org/web/checks/check_results_arcgeocoder.html)
 [![Downloads](https://cranlogs.r-pkg.org/badges/arcgeocoder)](https://CRAN.R-project.org/package=arcgeocoder)
+[![r-universe](https://dieghernan.r-universe.dev/badges/arcgeocoder)](https://dieghernan.r-universe.dev/arcgeocoder)
 [![R-CMD-check](https://github.com/dieghernan/arcgeocoder/actions/workflows/check-full.yaml/badge.svg)](https://github.com/dieghernan/arcgeocoder/actions/workflows/check-full.yaml)
 [![codecov](https://codecov.io/gh/dieghernan/arcgeocoder/graph/badge.svg)](https://app.codecov.io/gh/dieghernan/arcgeocoder)
-[![coveralls](https://coveralls.io/repos/github/dieghernan/arcgeocoder/badge.svg)](https://coveralls.io/github/dieghernan/arcgeocoder)
-[![r-universe](https://dieghernan.r-universe.dev/badges/arcgeocoder)](https://dieghernan.r-universe.dev/arcgeocoder)
-[![CodeFactor](https://www.codefactor.io/repository/github/dieghernan/arcgeocoder/badge)](https://www.codefactor.io/repository/github/dieghernan/arcgeocoder)
+[![DOI](https://img.shields.io/badge/DOI-10.32614/CRAN.package.arcgeocoder-blue)](https://doi.org/10.32614/CRAN.package.arcgeocoder)
 [![Project Status: Active – The project has reached a stable, usable
 state and is being actively
 developed.](https://www.repostatus.org/badges/latest/active.svg)](https://www.repostatus.org/#active)
-[![DOI](https://img.shields.io/badge/DOI-10.32614/CRAN.package.arcgeocoder-blue)](https://doi.org/10.32614/CRAN.package.arcgeocoder)
+[![coveralls](https://coveralls.io/repos/github/dieghernan/arcgeocoder/badge.svg)](https://coveralls.io/github/dieghernan/arcgeocoder)
+[![CodeFactor](https://www.codefactor.io/repository/github/dieghernan/arcgeocoder/badge)](https://www.codefactor.io/repository/github/dieghernan/arcgeocoder)
 [![status](https://tinyverse.netlify.app/status/arcgeocoder)](https://CRAN.R-project.org/package=arcgeocoder)
 
 <!-- badges: end -->
@@ -41,19 +39,6 @@ API key or an additional HTTP package such as **curl**. It uses base
 The package provides focused interfaces to the `findAddressCandidates`
 and `reverseGeocode` endpoints. It supports single-line addresses,
 structured address components, category filters and reverse geocoding.
-
-## Recommended packages
-
-The following packages provide related geocoding features:
-
-- [**tidygeocoder**](https://jessecambon.github.io/tidygeocoder/)
-  ([Cambon et al. 2021](#ref-R-tidygeocoder)) provides an interface to
-  **ArcGIS**, **Nominatim** (**OpenStreetMap**), **Google**, **TomTom**,
-  **Mapbox** and other geocoding services.
-- [**nominatimlite**](https://dieghernan.github.io/nominatimlite/)
-  ([Hernangómez 2024](#ref-R-nominatimlite)) is similar to
-  **arcgeocoder** but uses data from **OpenStreetMap** through the
-  [**Nominatim API**](https://nominatim.org/release-docs/latest/).
 
 ## Installation
 
@@ -254,6 +239,27 @@ ggplot(eiffel_tower_sf) +
 <img src="man/figures/README-eiffel_sf-1.png" style="width:100.0%"
 data-fig-alt="Projected point map with longitude and latitude grid lines. A blue square marks the Eiffel Tower in Paris, and colored dots distinguish food place types. Places are scattered around the tower, with a cluster to the east."
 alt="Example: Food places near the Eiffel Tower using the sf package." />
+
+## Recommended packages
+
+The following packages provide related geocoding features:
+
+- [**tidygeocoder**](https://jessecambon.github.io/tidygeocoder/)
+  ([Cambon et al. 2021](#ref-R-tidygeocoder)) provides an interface to
+  **ArcGIS**, **Nominatim** (**OpenStreetMap**), **Google**, **TomTom**,
+  **Mapbox** and other geocoding services.
+- [**nominatimlite**](https://dieghernan.github.io/nominatimlite/)
+  ([Hernangómez 2024](#ref-R-nominatimlite)) is similar to
+  **arcgeocoder** but uses data from **OpenStreetMap** through the
+  [**Nominatim API**](https://nominatim.org/release-docs/latest/).
+
+## Contributing
+
+Report bugs in the [issue
+tracker](https://github.com/dieghernan/arcgeocoder/issues) and see the
+[contributing
+guide](https://dieghernan.github.io/arcgeocoder/CONTRIBUTING.html)
+before proposing changes.
 
 ## Citation
 
