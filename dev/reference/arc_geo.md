@@ -1,7 +1,7 @@
 # Geocode addresses with the ArcGIS REST API
 
 Converts single-line addresses into geographic coordinates and returns
-one or more matches for each query.
+up to `limit` matches per query.
 
 This function uses the `SingleLine` approach detailed in the [ArcGIS
 REST API
@@ -59,8 +59,9 @@ arc_geo(
 
 - return_addresses:
 
-  A logical value indicating whether to include the input query in the
-  output.
+  Set to `FALSE` to omit the matched address and other API fields when
+  `full_results = FALSE`. The output always includes the input query and
+  coordinates.
 
 - verbose:
 
@@ -99,8 +100,9 @@ arc_geo(
 ## Value
 
 A [tibble](https://tibble.tidyverse.org/reference/tbl_df-class.html)
-with one or more matches for each query. For descriptions of the
-available fields, see [ArcGIS REST API service
+with one row per match. Queries with no matches have one row with `NA`
+coordinates. For descriptions of the available fields, see [ArcGIS REST
+API service
 output](https://developers.arcgis.com/rest/geocode/api-reference/geocoding-service-output.htm).
 
 ## Details

@@ -104,7 +104,7 @@ available API fields.
 | 600 Montgomery St, San Francisco, CA 94111 | 37.79516 | -122.40273 | 600 Montgomery St, San Francisco, California, 94111 | 100 | -122.40273 | 37.79516 | -122.40373 | 37.79416 | -122.40173 | 37.79616 | 4326 | 4326 |
 | 233 S Wacker Dr, Chicago, IL 60606 | 41.87867 | -87.63587 | 233 S Wacker Dr, Chicago, Illinois, 60606 | 100 | -87.63587 | 41.87867 | -87.63687 | 41.87767 | -87.63487 | 41.87967 | 4326 | 4326 |
 
-Table 1: Example: geocoding addresses.
+Table 1: Coordinates returned for the input addresses.
 
 The
 [`arc_reverse_geo()`](https://dieghernan.github.io/arcgeocoder/dev/reference/arc_reverse_geo.md)
@@ -129,7 +129,7 @@ reverse <- arc_reverse_geo(
 | -122.40273 | 37.79516 | Chess Ventures, 600 Montgomery St, San Francisco, CA, 94111, USA |
 | -87.63587 | 41.87867 | Willis Tower, Chicago, IL, USA |
 
-Table 2: Example: reverse geocoding addresses.
+Table 2: Addresses returned for the input coordinates.
 
 The
 [`arc_geo_categories()`](https://dieghernan.github.io/arcgeocoder/dev/reference/arc_geo_categories.md)
@@ -145,7 +145,7 @@ coffee shops and bakeries, near the Eiffel Tower in France.
 
 library(ggplot2) # For plotting.
 
-# Step 1: Locate the Eiffel Tower using a structured query.
+# Locate the Eiffel Tower using a structured query.
 
 eiffel_tower <- arc_geo_multi(
   address = "Tour Eiffel",

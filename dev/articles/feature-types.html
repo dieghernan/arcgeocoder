@@ -181,7 +181,7 @@
 Table 1: Adapted from <strong>ArcGIS REST API</strong> <code>reverseGeocode</code>
 </figcaption></figure>
 </div>
-<p>In <strong>arcgeocoder</strong>, the <code>featuretypes</code> argument of <code><a href="../reference/arc_reverse_geo.html">arc_reverse_geo()</a></code> controls which feature types the API can return. With the default <code>featuretypes = NULL</code>, the request does not filter feature types and the full hierarchy in <a href="#tbl-hier" class="quarto-xref">Table 1</a> applies.</p>
+<p>In <strong>arcgeocoder</strong>, the <code>featuretypes</code> argument of <code><a href="../reference/arc_reverse_geo.html">arc_reverse_geo()</a></code> controls which feature types the API can return. With the default <code>featuretypes = NULL</code>, the API uses the default hierarchy in <a href="#tbl-hier" class="quarto-xref">Table 1</a>. It considers <code>StreetInt</code> and <code>StreetName</code> only when you explicitly request them.</p>
 <p>Use <code>featuretypes</code> to restrict results to one or more of the following values:</p>
 <ul>
 <li><code>"StreetInt"</code></li>
@@ -211,7 +211,7 @@ Table 1: Adapted from <strong>ArcGIS REST API</strong> <code>reverseGeocode</co
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://dplyr.tidyverse.org" class="external-link">dplyr</a></span><span class="op">)</span></span></code></pre></div>
 <section class="level3"><h3 id="example-1-use-the-default-feature-hierarchy">Example 1: Use the default feature hierarchy<a class="anchor" aria-label="anchor" href="#example-1-use-the-default-feature-hierarchy"></a>
 </h3>
-<p>This example uses the default <code>featuretypes = NULL</code>, so the API selects a result from the full hierarchy in <a href="#tbl-hier" class="quarto-xref">Table 1</a>. The <code>Addr_type</code> field identifies the returned feature type.</p>
+<p>With <code>featuretypes = NULL</code>, the API uses the default hierarchy in <a href="#tbl-hier" class="quarto-xref">Table 1</a>. The <code>Addr_type</code> field identifies the returned feature type.</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">example_x</span> <span class="op">&lt;-</span> <span class="op">-</span><span class="fl">117.196324</span></span>
 <span><span class="va">example_y</span> <span class="op">&lt;-</span> <span class="fl">34.059217</span></span>
@@ -430,7 +430,7 @@ Table 1: Adapted from <strong>ArcGIS REST API</strong> <code>reverseGeocode</co
 </tr></tbody>
 </table></section></section><section class="level2"><h2 id="conclusion">Conclusion<a class="anchor" aria-label="anchor" href="#conclusion"></a>
 </h2>
-<p>The API can return different results for the same <code>x</code> and <code>y</code> values depending on <code>featuretypes</code>. With <code>featuretypes = NULL</code>, the API selects a result using the hierarchy in <a href="#tbl-hier" class="quarto-xref">Table 1</a>.</p>
+<p>The API can return different results for the same <code>x</code> and <code>y</code> values depending on <code>featuretypes</code>. With <code>featuretypes = NULL</code>, the API selects a result using the default hierarchy in <a href="#tbl-hier" class="quarto-xref">Table 1</a>.</p>
 <p>A restrictive <code>featuretypes</code> filter may produce no result. Keep the default <code>featuretypes = NULL</code> for general-purpose reverse geocoding.</p>
 </section><script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {

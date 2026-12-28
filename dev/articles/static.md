@@ -81,8 +81,7 @@ municipal boundary. The search is restricted to the rectangle enclosing
 the municipality, rather than its exact boundary.
 ](static_files/figure-html/fig-sf2-1.png)
 
-Figure 2: A map showing the location of McDonald’s restaurants in
-Barcelona, Spain
+Figure 2: McDonald’s restaurants within Barcelona’s bounding box
 
 ## Example 2: Add map tiles
 
@@ -114,5 +113,5 @@ boundary. The street basemap provides geographic context for the points
 returned by the bounding box search.
 ](static_files/figure-html/fig-terra-1.png)
 
-Figure 3: A map showing the location of McDonald’s restaurants in
-Barcelona, Spain, over an image provided by OpenStreetMap
+Figure 3: McDonald’s restaurants within Barcelona’s bounding box on an
+OpenStreetMap basemap

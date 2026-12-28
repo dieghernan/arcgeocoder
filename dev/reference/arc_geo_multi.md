@@ -1,7 +1,7 @@
 # Geocode addresses with a structured ArcGIS REST API query
 
 Converts structured address components into geographic coordinates and
-returns one or more matches for each query.
+returns up to `limit` matches per query.
 
 For a single-line address, use
 [`arc_geo()`](https://dieghernan.github.io/arcgeocoder/dev/reference/arc_geo.md).
@@ -66,8 +66,9 @@ arc_geo_multi(
 
 - return_addresses:
 
-  A logical value indicating whether to include the input query in the
-  output.
+  Set to `FALSE` to omit the matched address and other API fields when
+  `full_results = FALSE`. The output always includes the input query and
+  coordinates.
 
 - verbose:
 
@@ -101,8 +102,9 @@ arc_geo_multi(
 ## Value
 
 A [tibble](https://tibble.tidyverse.org/reference/tbl_df-class.html)
-with one or more matches for each query. For descriptions of the
-available fields, see [ArcGIS REST API service
+with one row per match. Queries with no matches have one row with `NA`
+coordinates. For descriptions of the available fields, see [ArcGIS REST
+API service
 output](https://developers.arcgis.com/rest/geocode/api-reference/geocoding-service-output.htm).
 
 The output also includes the input arguments as columns prefixed with

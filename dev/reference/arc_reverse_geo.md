@@ -2,8 +2,7 @@
 
 Converts longitude and latitude values into addresses. Latitudes must be
 in the range \\\left\[-90, 90 \right\]\\ and longitudes in the range
-\\\left\[-180, 180 \right\]\\. Returns one match for each coordinate
-pair.
+\\\left\[-180, 180 \right\]\\. Returns one row per coordinate pair.
 
 ## Usage
 
@@ -43,7 +42,8 @@ arc_reverse_geo(
 - full_results:
 
   A logical value indicating whether to return all available API fields.
-  The default, `FALSE`, returns only latitude, longitude and address.
+  By default, the result contains the input coordinates (`x` and `y`)
+  and the address.
 
 - return_coords:
 
@@ -87,9 +87,12 @@ arc_reverse_geo(
 ## Value
 
 A [tibble](https://tibble.tidyverse.org/reference/tbl_df-class.html)
-with one match for each coordinate pair. The API output fields `x` and
-`y` are named `lon` and `lat`. These coordinates correspond to the
-matched feature and may differ from the input `x` and `y` values.
+with one row per coordinate pair. If no match is found, the address is
+`NA`.
+
+Set `return_coords = FALSE` to omit the input coordinates (`x` and `y`).
+With `full_results = TRUE`, `lon` and `lat` give the coordinates of the
+matched feature in the output spatial reference.
 
 See [ArcGIS REST API
 output](https://developers.arcgis.com/rest/geocode/api-reference/geocoding-service-output.htm)

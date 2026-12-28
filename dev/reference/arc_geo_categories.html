@@ -4,14 +4,12 @@ bounding box.
 See arc_categories for a detailed explanation and available values.
 To obtain results, provide either a pair of coordinates, x and y, as a
 search origin or a bounding box in bbox to define the search extent.
-You can combine both approaches by providing x, y and bbox. See
-Examples."><meta property="og:description" content="Finds places that match one or more categories near a location or within a
+You can supply both a search origin and a bounding box."><meta property="og:description" content="Finds places that match one or more categories near a location or within a
 bounding box.
 See arc_categories for a detailed explanation and available values.
 To obtain results, provide either a pair of coordinates, x and y, as a
 search origin or a bounding box in bbox to define the search extent.
-You can combine both approaches by providing x, y and bbox. See
-Examples."><meta property="og:image" content="https://dieghernan.github.io/arcgeocoder/logo.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:creator" content="@dhernangomez"><meta name="twitter:site" content="@dhernangomez"><meta name="robots" content="noindex"><!-- Global site tag (gtag.js) - Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-BMYBJTKBY0"></script><script>
+You can supply both a search origin and a bounding box."><meta property="og:image" content="https://dieghernan.github.io/arcgeocoder/logo.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:creator" content="@dhernangomez"><meta name="twitter:site" content="@dhernangomez"><meta name="robots" content="noindex"><!-- Global site tag (gtag.js) - Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-BMYBJTKBY0"></script><script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
@@ -73,8 +71,7 @@ bounding box.</p>
 <p>See <a href="arc_categories.html">arc_categories</a> for a detailed explanation and available values.</p>
 <p>To obtain results, provide either a pair of coordinates, <code>x</code> and <code>y</code>, as a
 search origin or a bounding box in <code>bbox</code> to define the search extent.</p>
-<p>You can combine both approaches by providing <code>x</code>, <code>y</code> and <code>bbox</code>. See
-<strong>Examples</strong>.</p>
+<p>You can supply both a search origin and a bounding box.</p>
     </div>
 
     <div class="section level2">
@@ -107,13 +104,13 @@ See <strong>Details</strong>.</p></dd>
 
 
 <dt id="arg-x">x<a class="anchor" aria-label="anchor" href="#arg-x"></a></dt>
-<dd><p>A numeric vector of longitude values in the range
-\(\left[-180, 180 \right]\).</p></dd>
+<dd><p>Longitude of the search origin in degrees, from -180 to 180.
+If you supply multiple values, only the first is used.</p></dd>
 
 
 <dt id="arg-y">y<a class="anchor" aria-label="anchor" href="#arg-y"></a></dt>
-<dd><p>A numeric vector of latitude values in the range
-\(\left[-90, 90 \right]\).</p></dd>
+<dd><p>Latitude of the search origin in degrees, from -90 to 90.
+If you supply multiple values, only the first is used.</p></dd>
 
 
 <dt id="arg-bbox">bbox<a class="anchor" aria-label="anchor" href="#arg-bbox"></a></dt>
@@ -174,7 +171,10 @@ Multiple values can be supplied as a comma-separated string.</p></dd>
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>A <a href="https://tibble.tidyverse.org/reference/tbl_df-class.html" class="external-link">tibble</a> with one or more matches for each query. For descriptions of the available fields, see <a href="https://developers.arcgis.com/rest/geocode/api-reference/geocoding-service-output.htm" class="external-link">ArcGIS REST API service output</a>.</p>
+    <p>A <a href="https://tibble.tidyverse.org/reference/tbl_df-class.html" class="external-link">tibble</a> with one row per match. Queries with no matches have one row with <code>NA</code> coordinates. For descriptions of the available fields, see <a href="https://developers.arcgis.com/rest/geocode/api-reference/geocoding-service-output.htm" class="external-link">ArcGIS REST API service output</a>.</p>
+<p>The <code>q_category</code> column identifies the category for each row. The <code>q_x</code>
+and <code>q_y</code> columns give the search origin and the <code>q_bbox_*</code> columns give
+the bounding box.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>

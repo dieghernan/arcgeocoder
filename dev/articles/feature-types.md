@@ -31,8 +31,9 @@ Table 1: Adapted from **ArcGIS REST API** `reverseGeocode`
 In **arcgeocoder**, the `featuretypes` argument of
 [`arc_reverse_geo()`](https://dieghernan.github.io/arcgeocoder/dev/reference/arc_reverse_geo.md)
 controls which feature types the API can return. With the default
-`featuretypes = NULL`, the request does not filter feature types and the
-full hierarchy in [Table 1](#tbl-hier) applies.
+`featuretypes = NULL`, the API uses the default hierarchy in
+[Table 1](#tbl-hier). It considers `StreetInt` and `StreetName` only
+when you explicitly request them.
 
 Use `featuretypes` to restrict results to one or more of the following
 values:
@@ -77,9 +78,9 @@ library(dplyr)
 
 ### Example 1: Use the default feature hierarchy
 
-This example uses the default `featuretypes = NULL`, so the API selects
-a result from the full hierarchy in [Table 1](#tbl-hier). The
-`Addr_type` field identifies the returned feature type.
+With `featuretypes = NULL`, the API uses the default hierarchy in
+[Table 1](#tbl-hier). The `Addr_type` field identifies the returned
+feature type.
 
 ``` r
 
@@ -226,7 +227,7 @@ npole2 |>
 
 The API can return different results for the same `x` and `y` values
 depending on `featuretypes`. With `featuretypes = NULL`, the API selects
-a result using the hierarchy in [Table 1](#tbl-hier).
+a result using the default hierarchy in [Table 1](#tbl-hier).
 
 A restrictive `featuretypes` filter may produce no result. Keep the
 default `featuretypes = NULL` for general-purpose reverse geocoding.

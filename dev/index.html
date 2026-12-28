@@ -252,7 +252,7 @@
 </tbody>
 </table>
 <p class="caption">
-Table 1: Example: geocoding addresses.
+Table 1: Coordinates returned for the input addresses.
 </p>
 <p>The <code><a href="reference/arc_reverse_geo.html">arc_reverse_geo()</a></code> function converts longitude and latitude values into addresses. Supply longitude values to <code>x</code> and latitude values to <code>y</code>. The following example uses the coordinates returned by the previous query. The <code>address</code> argument sets the name of the address column in the output.</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
@@ -292,14 +292,14 @@ Table 1: Example: geocoding addresses.
 </tbody>
 </table>
 <p class="caption">
-Table 2: Example: reverse geocoding addresses.
+Table 2: Addresses returned for the input coordinates.
 </p>
 <p>The <code><a href="reference/arc_geo_categories.html">arc_geo_categories()</a></code> function finds places by category near a location or within a bounding box. Available categories are documented in the <code>arc_categories</code> dataset and in the <a href="https://developers.arcgis.com/rest/geocode/api-reference/geocoding-category-filtering.htm" class="external-link"><strong>ArcGIS</strong> category filtering documentation</a>.</p>
 <p>The following example finds food-related places, such as restaurants, coffee shops and bakeries, near the Eiffel Tower in France.</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span> <span class="co"># For plotting.</span></span>
 <span></span>
-<span><span class="co"># Step 1: Locate the Eiffel Tower using a structured query.</span></span>
+<span><span class="co"># Locate the Eiffel Tower using a structured query.</span></span>
 <span></span>
 <span><span class="va">eiffel_tower</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/arc_geo_multi.html">arc_geo_multi</a></span><span class="op">(</span></span>
 <span>  address <span class="op">=</span> <span class="st">"Tour Eiffel"</span>,</span>

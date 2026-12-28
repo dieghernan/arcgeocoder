@@ -10,8 +10,7 @@ for a detailed explanation and available values.
 To obtain results, provide either a pair of coordinates, `x` and `y`, as
 a search origin or a bounding box in `bbox` to define the search extent.
 
-You can combine both approaches by providing `x`, `y` and `bbox`. See
-**Examples**.
+You can supply both a search origin and a bounding box.
 
 ## Usage
 
@@ -42,13 +41,13 @@ arc_geo_categories(
 
 - x:
 
-  A numeric vector of longitude values in the range \\\left\[-180, 180
-  \right\]\\.
+  Longitude of the search origin in degrees, from -180 to 180. If you
+  supply multiple values, only the first is used.
 
 - y:
 
-  A numeric vector of latitude values in the range \\\left\[-90, 90
-  \right\]\\.
+  Latitude of the search origin in degrees, from -90 to 90. If you
+  supply multiple values, only the first is used.
 
 - bbox:
 
@@ -111,9 +110,14 @@ arc_geo_categories(
 ## Value
 
 A [tibble](https://tibble.tidyverse.org/reference/tbl_df-class.html)
-with one or more matches for each query. For descriptions of the
-available fields, see [ArcGIS REST API service
+with one row per match. Queries with no matches have one row with `NA`
+coordinates. For descriptions of the available fields, see [ArcGIS REST
+API service
 output](https://developers.arcgis.com/rest/geocode/api-reference/geocoding-service-output.htm).
+
+The `q_category` column identifies the category for each row. The `q_x`
+and `q_y` columns give the search origin and the `q_bbox_*` columns give
+the bounding box.
 
 ## Details
 
