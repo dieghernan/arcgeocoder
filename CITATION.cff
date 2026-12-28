@@ -49,24 +49,15 @@ contact:
   email: diego.hernangomezherrero@gmail.com
   orcid: https://orcid.org/0000-0001-8457-4658
 keywords:
-- r
+- api
 - arcgis
-- address
-- coordinates
-- location-search
-- rstats
-- r-package
-- api-wrapper
-- api-rest
-- arcgis-api
-- cran-r
-- gis
 - cran
-- spatial-search
-- geocoder
 - geocoding
-- reverse-geocoder
+- r
+- r-package
 - reverse-geocoding
+- rstats
+- spatial
 references:
 - type: software
   title: 'R: A Language and Environment for Statistical Computing'

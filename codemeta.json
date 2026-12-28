@@ -189,7 +189,7 @@
     "SystemRequirements": null
   },
   "applicationCategory": "cartography",
-  "keywords": ["r", "arcgis", "address", "coordinates", "location-search", "rstats", "r-package", "api-wrapper", "api-rest", "arcgis-api", "cran-r", "gis", "cran", "spatial-search", "geocoder", "geocoding", "reverse-geocoder", "reverse-geocoding"],
+  "keywords": ["api", "arcgis", "cran", "geocoding", "r", "r-package", "reverse-geocoding", "rstats", "spatial"],
   "fileSize": "456.603KB",
   "citation": [
     {

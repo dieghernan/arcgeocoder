@@ -41,7 +41,5 @@ Config/testthat/parallel: false
 Encoding: UTF-8
 LazyData: true
 X-schema.org-applicationCategory: cartography
-X-schema.org-keywords: r, arcgis, address, coordinates, location-search,
-    rstats, r-package, api-wrapper, api-rest, arcgis-api, cran-r, gis,
-    cran, spatial-search, geocoder, geocoding, reverse-geocoder,
-    reverse-geocoding
+X-schema.org-keywords: api, arcgis, cran, geocoding, r, r-package,
+    reverse-geocoding, rstats, spatial
