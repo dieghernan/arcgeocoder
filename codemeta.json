@@ -190,7 +190,7 @@
   },
   "applicationCategory": "cartography",
   "keywords": ["api", "arcgis", "cran", "geocoding", "r", "r-package", "reverse-geocoding", "rstats", "spatial"],
-  "fileSize": "456.463KB",
+  "fileSize": "456.691KB",
   "citation": [
     {
       "@type": "SoftwareSourceCode",
