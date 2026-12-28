@@ -833,8 +833,7 @@ empty_tbl <- function(x, lat, lon) {
 arcurl <- function(x) {
   base <- "https://developers.arcgis.com/rest/geocode/api-reference"
 
-  entry <- switch(
-    x,
+  entry <- switch(x,
     "filt" = "geocoding-category-filtering.htm",
     "out" = "geocoding-service-output.htm",
     "cand" = "geocoding-find-address-candidates.htm",
