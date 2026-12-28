@@ -18,19 +18,6 @@ The package provides focused interfaces to the `findAddressCandidates`
 and `reverseGeocode` endpoints. It supports single-line addresses,
 structured address components, category filters and reverse geocoding.
 
-## Recommended packages
-
-The following packages provide related geocoding features:
-
-- [**tidygeocoder**](https://jessecambon.github.io/tidygeocoder/)
-  ([Cambon et al. 2021](#ref-R-tidygeocoder)) provides an interface to
-  **ArcGIS**, **Nominatim** (**OpenStreetMap**), **Google**, **TomTom**,
-  **Mapbox** and other geocoding services.
-- [**nominatimlite**](https://dieghernan.github.io/nominatimlite/)
-  ([Hernangómez 2024](#ref-R-nominatimlite)) is similar to
-  **arcgeocoder** but uses data from **OpenStreetMap** through the
-  [**Nominatim API**](https://nominatim.org/release-docs/latest/).
-
 ## Installation
 
 Read the documentation for the development version at
@@ -219,6 +206,27 @@ ggplot(eiffel_tower_sf) +
 
 ![Example: Food places near the Eiffel Tower using the sf
 package.](reference/figures/README-eiffel_sf-1.png)
+
+## Recommended packages
+
+The following packages provide related geocoding features:
+
+- [**tidygeocoder**](https://jessecambon.github.io/tidygeocoder/)
+  ([Cambon et al. 2021](#ref-R-tidygeocoder)) provides an interface to
+  **ArcGIS**, **Nominatim** (**OpenStreetMap**), **Google**, **TomTom**,
+  **Mapbox** and other geocoding services.
+- [**nominatimlite**](https://dieghernan.github.io/nominatimlite/)
+  ([Hernangómez 2024](#ref-R-nominatimlite)) is similar to
+  **arcgeocoder** but uses data from **OpenStreetMap** through the
+  [**Nominatim API**](https://nominatim.org/release-docs/latest/).
+
+## Contributing
+
+Report bugs in the [issue
+tracker](https://github.com/dieghernan/arcgeocoder/issues) and see the
+[contributing
+guide](https://dieghernan.github.io/arcgeocoder/CONTRIBUTING.html)
+before proposing changes.
 
 ## Citation
 
