@@ -138,7 +138,7 @@ By default, `arc_geo()` returns a small set of fields. Set
 
 <p class="caption">
 
-Table 1: Example: geocoding addresses.
+Table 1: Coordinates returned for the input addresses.
 </p>
 
 The `arc_reverse_geo()` function converts longitude and latitude values
@@ -164,7 +164,7 @@ reverse <- arc_reverse_geo(
 
 <p class="caption">
 
-Table 2: Example: reverse geocoding addresses.
+Table 2: Addresses returned for the input coordinates.
 </p>
 
 The `arc_geo_categories()` function finds places by category near a
@@ -179,7 +179,7 @@ coffee shops and bakeries, near the Eiffel Tower in France.
 ``` r
 library(ggplot2) # For plotting.
 
-# Step 1: Locate the Eiffel Tower using a structured query.
+# Locate the Eiffel Tower using a structured query.
 
 eiffel_tower <- arc_geo_multi(
   address = "Tour Eiffel",

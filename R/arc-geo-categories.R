@@ -9,8 +9,7 @@
 #' To obtain results, provide either a pair of coordinates, `x` and `y`, as a
 #' search origin or a bounding box in `bbox` to define the search extent.
 #'
-#' You can combine both approaches by providing `x`, `y` and `bbox`. See
-#' **Examples**.
+#' You can supply both a search origin and a bounding box.
 #'
 #' @details
 #' Bounding boxes can be located using online tools, such as
@@ -36,10 +35,19 @@
 #' @param name An optional string containing the name or address to match.
 #'
 #' @inheritParams arc_geo lat long full_results verbose custom_query
-#' @inheritParams arc_reverse_geo x y
+#' @param x Longitude of the search origin in degrees, from -180 to 180.
+#'   If you supply multiple values, only the first is used.
+#' @param y Latitude of the search origin in degrees, from -90 to 90.
+#'   If you supply multiple values, only the first is used.
 #' @inheritDotParams arc_geo sourcecountry outsr langcode
 #'
-#' @inherit arc_geo return
+#' @returns
+#' ```{r child = "man/chunks/out1.Rmd"}
+#' ```
+#'
+#' The `q_category` column identifies the category for each row. The `q_x`
+#' and `q_y` columns give the search origin and the `q_bbox_*` columns give
+#' the bounding box.
 #'
 #' @inheritSection arc_reverse_geo `outsr`
 #'
@@ -192,6 +200,15 @@ arc_geo_categories <- function(
   dplyr::bind_rows(api_res)
 }
 
+#' Validate the search origin for a category query
+#'
+#' @param x,y Numeric longitude and latitude in degrees.
+#'
+#' @returns
+#' The first longitude and latitude clipped to their valid ranges or two missing
+#' values if the pair is incomplete.
+#'
+#' @noRd
 validate_location <- function(x = NULL, y = NULL) {
   if (is.null(x)) {
     x <- NA
@@ -226,6 +243,15 @@ validate_location <- function(x = NULL, y = NULL) {
   c(x_cap, y_cap)
 }
 
+#' Validate the search extent for a category query
+#'
+#' @param bbox Numeric bounds in `xmin`, `ymin`, `xmax`, `ymax` order.
+#'
+#' @returns
+#' The first four bounds clipped to their valid ranges or four missing values
+#' for an omitted, incomplete or invalid extent.
+#'
+#' @noRd
 validate_bbox <- function(bbox = NULL) {
   if (is.null(bbox)) {
     return(missing_bbox())

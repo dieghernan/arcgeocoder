@@ -26,11 +26,11 @@ values can be supplied as a vector (for example,
 \code{c("Cinema", "Museum")}), which performs one call for each value.
 See \strong{Details}.}
 
-\item{x}{A numeric vector of longitude values in the range
-\eqn{\left[-180, 180 \right]}.}
+\item{x}{Longitude of the search origin in degrees, from -180 to 180.
+If you supply multiple values, only the first is used.}
 
-\item{y}{A numeric vector of latitude values in the range
-\eqn{\left[-90, 90 \right]}.}
+\item{y}{Latitude of the search origin in degrees, from -90 to 90.
+If you supply multiple values, only the first is used.}
 
 \item{bbox}{A numeric vector specifying a bounding box used to limit the
 search. It must contain \strong{longitude} (\code{x}) and \strong{latitude} (\code{y}) values
@@ -67,7 +67,11 @@ Multiple values can be supplied as a comma-separated string.}
   }}
 }
 \value{
-A \link[tibble:tbl_df]{tibble} with one or more matches for each query. For descriptions of the available fields, see \href{https://developers.arcgis.com/rest/geocode/api-reference/geocoding-service-output.htm}{ArcGIS REST API service output}.
+A \link[tibble:tbl_df]{tibble} with one row per match. Queries with no matches have one row with \code{NA} coordinates. For descriptions of the available fields, see \href{https://developers.arcgis.com/rest/geocode/api-reference/geocoding-service-output.htm}{ArcGIS REST API service output}.
+
+The \code{q_category} column identifies the category for each row. The \code{q_x}
+and \code{q_y} columns give the search origin and the \verb{q_bbox_*} columns give
+the bounding box.
 }
 \description{
 Finds places that match one or more categories near a location or within a
@@ -78,8 +82,7 @@ See \link{arc_categories} for a detailed explanation and available values.
 To obtain results, provide either a pair of coordinates, \code{x} and \code{y}, as a
 search origin or a bounding box in \code{bbox} to define the search extent.
 
-You can combine both approaches by providing \code{x}, \code{y} and \code{bbox}. See
-\strong{Examples}.
+You can supply both a search origin and a bounding box.
 }
 \details{
 Bounding boxes can be located using online tools, such as

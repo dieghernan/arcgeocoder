@@ -1,12 +1,15 @@
 #' Check access to the ArcGIS REST API
 #'
 #' @description
-#' Checks whether the current \R session can access the ArcGIS REST API at
-#' <`r arcurl("over")`>.
+#' Checks access to the [ArcGIS REST API](`r arcurl("over")`) by reverse
+#' geocoding the point `(0, 0)`. The check skips the request in noninteractive
+#' \R sessions unless `NOT_CRAN` is set to `"true"`. Setting `NOT_CRAN` to
+#' `"false"` skips the request in any session.
 #'
 #' @returns
-#' A [logical][base::logical] value, `TRUE` if the service is accessible,
-#' otherwise `FALSE`.
+#' A [logical][base::logical] value. The check returns `TRUE` if the service
+#' returns an x-coordinate of zero and `FALSE` if the check is skipped or the
+#' download fails.
 #'
 #' @keywords internal
 #'
@@ -48,7 +51,8 @@ arcgeocoder_check_access <- function() {
 #' @param url URL to download.
 #' @param destfile Path where the downloaded file will be saved.
 #' @param quiet A logical value indicating whether to suppress request details.
-#' @param wait Function used to pause before retrying a request.
+#' @param wait A function called with `1` before the retry. The default,
+#'   `Sys.sleep`, pauses for one second.
 #'
 #' @returns
 #' A [logical][base::logical] value, `TRUE` if the file was downloaded,
@@ -79,11 +83,13 @@ arc_api_call <- function(url, destfile, quiet, wait = Sys.sleep) {
   TRUE
 }
 
-#' Check whether the current session is running on CRAN
+#' Decide whether to skip network requests during CRAN checks
 #'
 #' @returns
-#' A [logical][base::logical] value, `TRUE` if running on CRAN,
-#' otherwise `FALSE`.
+#' If `NOT_CRAN` is unset or empty, returns `TRUE` in noninteractive sessions
+#' and `FALSE` in interactive sessions. Otherwise, returns `FALSE` only if
+#' `NOT_CRAN` converts to `TRUE` with `as.logical()`.
+#'
 #' @noRd
 on_cran <- function() {
   env <- Sys.getenv("NOT_CRAN")

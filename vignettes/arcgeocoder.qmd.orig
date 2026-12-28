@@ -98,7 +98,7 @@ to return all available API fields.
 knitr::kable(lat_longs)
 ```
 
-Example: geocoding addresses.
+Coordinates returned for the input addresses.
 :::
 
 The `arc_reverse_geo()` function converts longitude and latitude values into
@@ -121,7 +121,7 @@ reverse <- arc_reverse_geo(
 knitr::kable(reverse)
 ```
 
-Example: reverse geocoding addresses.
+Addresses returned for the input coordinates.
 :::
 
 The `arc_geo_categories()` function finds places by category near a location or
@@ -142,7 +142,7 @@ shops and bakeries, near the Eiffel Tower in France.
 #|   with a cluster to the east.
 library(ggplot2) # For plotting.
 
-# Step 1: Locate the Eiffel Tower using a structured query.
+# Locate the Eiffel Tower using a structured query.
 
 eiffel_tower <- arc_geo_multi(
   address = "Tour Eiffel",

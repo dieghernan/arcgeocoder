@@ -8,12 +8,15 @@
 arcgeocoder_check_access()
 }
 \value{
-A \link[base:logical]{logical} value, \code{TRUE} if the service is accessible,
-otherwise \code{FALSE}.
+A \link[base:logical]{logical} value. The check returns \code{TRUE} if the service
+returns an x-coordinate of zero and \code{FALSE} if the check is skipped or the
+download fails.
 }
 \description{
-Checks whether the current \R session can access the ArcGIS REST API at
-\url{https://developers.arcgis.com/rest/geocode/api-reference/overview-world-geocoding-service.htm}.
+Checks access to the \href{https://developers.arcgis.com/rest/geocode/api-reference/overview-world-geocoding-service.htm}{ArcGIS REST API} by reverse
+geocoding the point \verb{(0, 0)}. The check skips the request in noninteractive
+\R sessions unless \code{NOT_CRAN} is set to \code{"true"}. Setting \code{NOT_CRAN} to
+\code{"false"} skips the request in any session.
 }
 \examples{
 \donttest{

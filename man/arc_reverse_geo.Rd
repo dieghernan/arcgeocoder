@@ -31,8 +31,8 @@ arc_reverse_geo(
 \code{"address"}.}
 
 \item{full_results}{A logical value indicating whether to return all
-available API fields. The default, \code{FALSE}, returns only latitude,
-longitude and address.}
+available API fields. By default, the result contains the input
+coordinates (\code{x} and \code{y}) and the address.}
 
 \item{return_coords}{A logical value indicating whether to return the input
 coordinates with the results.}
@@ -60,17 +60,19 @@ The default is \code{NULL}, which does not filter by feature type. See
 \item{custom_query}{A named list with additional API parameters.}
 }
 \value{
-A \link[tibble:tbl_df]{tibble} with one match for each coordinate pair. The API
-output fields \code{x} and \code{y} are named \code{lon} and \code{lat}. These coordinates
-correspond to the matched feature and may differ from the input \code{x} and \code{y}
-values.
+A \link[tibble:tbl_df]{tibble} with one row per coordinate pair. If no match
+is found, the address is \code{NA}.
+
+Set \code{return_coords = FALSE} to omit the input coordinates (\code{x} and \code{y}).
+With \code{full_results = TRUE}, \code{lon} and \code{lat} give the coordinates of the
+matched feature in the output spatial reference.
 
 See \href{https://developers.arcgis.com/rest/geocode/api-reference/geocoding-service-output.htm}{ArcGIS REST API output} for field details.
 }
 \description{
 Converts longitude and latitude values into addresses. Latitudes must be in
 the range \eqn{\left[-90, 90 \right]} and longitudes in the range
-\eqn{\left[-180, 180 \right]}. Returns one match for each coordinate pair.
+\eqn{\left[-180, 180 \right]}. Returns one row per coordinate pair.
 }
 \details{
 See the \href{https://developers.arcgis.com/rest/geocode/api-reference/geocoding-reverse-geocode.htm}{ArcGIS REST API documentation} for more

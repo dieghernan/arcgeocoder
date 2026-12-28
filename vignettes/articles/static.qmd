@@ -67,8 +67,7 @@ ggplot(bcn) +
 #|   locations against a gray polygon outlining Barcelona's municipal boundary.
 #|   The search is restricted to the rectangle enclosing the municipality,
 #|   rather than its exact boundary.
-#| fig-cap: A map showing the location of McDonald's restaurants in Barcelona,
-#|   Spain
+#| fig-cap: McDonald's restaurants within Barcelona's bounding box
 # Restrict results to the Barcelona bounding box in the query.
 bbox <- st_bbox(bcn) |> paste0(collapse = ",")
 bbox
@@ -104,8 +103,8 @@ The **maptiles** package retrieves static map tiles as **terra** objects. The
 #|   restaurant locations, and a black outline traces Barcelona's municipal
 #|   boundary. The street basemap provides geographic context for the points
 #|   returned by the bounding box search.
-#| fig-cap: A map showing the location of McDonald's restaurants in Barcelona,
-#|   Spain, over an image provided by OpenStreetMap
+#| fig-cap: McDonald's restaurants within Barcelona's bounding box on an
+#|   OpenStreetMap basemap
 library(maptiles)
 library(tidyterra)
 

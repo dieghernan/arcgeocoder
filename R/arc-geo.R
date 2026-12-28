@@ -1,8 +1,8 @@
 #' Geocode addresses with the ArcGIS REST API
 #'
 #' @description
-#' Converts single-line addresses into geographic coordinates and returns one
-#' or more matches for each query.
+#' Converts single-line addresses into geographic coordinates and returns up to
+#' `limit` matches per query.
 #'
 #' This function uses the `SingleLine` approach detailed in the
 #' [ArcGIS REST API documentation](`r arcurl("cand")`). For structured queries
@@ -23,8 +23,9 @@
 #'   query has a hard API limit of 50 results.
 #' @param full_results A logical value indicating whether to return all
 #'   available API fields via `outFields = "*"`. The default is `FALSE`.
-#' @param return_addresses A logical value indicating whether to include the
-#'   input query in the output.
+#' @param return_addresses Set to `FALSE` to omit the matched address and
+#'   other API fields when `full_results = FALSE`. The output always includes
+#'   the input query and coordinates.
 #' @param sourcecountry Country filter using ISO codes (for example, `"USA"`).
 #'   Multiple values can be supplied as a comma-separated string.
 #' @param category Place or address type used to filter results. Multiple values
@@ -116,6 +117,22 @@ arc_geo <- function(
   )
 }
 
+#' Geocode a single address or structured query
+#'
+#' @param address Single-line text or a query string from `multi_row_query()`.
+#' @param lat,long Output names for latitude and longitude.
+#' @param limit Maximum number of candidates.
+#' @param full_results Whether to retain all result fields.
+#' @param return_addresses Whether to retain address fields in basic results.
+#' @param verbose Whether to display request details.
+#' @param custom_query Named list of additional API parameters.
+#' @param singleline Whether to add the `SingleLine` parameter to the address.
+#'
+#' @returns
+#' A tibble with one row per candidate or a row with missing coordinates if the
+#' download fails or there are no candidates.
+#'
+#' @noRd
 arc_geo_single <- function(
   address,
   lat = "lat",

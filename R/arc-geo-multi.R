@@ -2,7 +2,7 @@
 #'
 #' @description
 #' Converts structured address components into geographic coordinates and
-#' returns one or more matches for each query.
+#' returns up to `limit` matches per query.
 #'
 #' For a single-line address, use [arc_geo()].
 #'
@@ -185,6 +185,18 @@ arc_geo_multi <- function(
   )
 }
 
+#' Prepare structured address components for geocoding
+#'
+#' @param address,address2,address3 Street address lines.
+#' @param neighborhood,city,subregion,region Administrative areas.
+#' @param postal,postalext Postal code and extension.
+#' @param countrycode Country name or code.
+#'
+#' @returns
+#' A tibble with `q_` columns for supplied components and a query string for
+#' each row. Rows with no components have a missing query.
+#'
+#' @noRd
 input_multi <- function(
   address = NULL,
   address2 = NULL,

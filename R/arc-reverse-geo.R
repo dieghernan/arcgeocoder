@@ -3,7 +3,7 @@
 #' @description
 #' Converts longitude and latitude values into addresses. Latitudes must be in
 #' the range \eqn{\left[-90, 90 \right]} and longitudes in the range
-#' \eqn{\left[-180, 180 \right]}. Returns one match for each coordinate pair.
+#' \eqn{\left[-180, 180 \right]}. Returns one row per coordinate pair.
 #'
 #' @details
 #' See the [ArcGIS REST API documentation](`r arcurl("rev")`) for more
@@ -37,8 +37,8 @@
 #' @param address Name of the address column in the output. The default is
 #'   `"address"`.
 #' @param full_results A logical value indicating whether to return all
-#'   available API fields. The default, `FALSE`, returns only latitude,
-#'   longitude and address.
+#'   available API fields. By default, the result contains the input
+#'   coordinates (`x` and `y`) and the address.
 #' @param return_coords A logical value indicating whether to return the input
 #'   coordinates with the results.
 #' @param verbose A logical value indicating whether to display API request
@@ -58,10 +58,12 @@
 #' @param custom_query A named list with additional API parameters.
 #'
 #' @returns
-#' A [tibble][tibble::tbl_df] with one match for each coordinate pair. The API
-#' output fields `x` and `y` are named `lon` and `lat`. These coordinates
-#' correspond to the matched feature and may differ from the input `x` and `y`
-#' values.
+#' A [tibble][tibble::tbl_df] with one row per coordinate pair. If no match
+#' is found, the address is `NA`.
+#'
+#' Set `return_coords = FALSE` to omit the input coordinates (`x` and `y`).
+#' With `full_results = TRUE`, `lon` and `lat` give the coordinates of the
+#' matched feature in the output spatial reference.
 #'
 #' See [ArcGIS REST API output](`r arcurl("out")`) for field details.
 #'
@@ -174,6 +176,19 @@ arc_reverse_geo <- function(
   empty_strings_to_na(all_res)
 }
 
+#' Reverse geocode one coordinate pair
+#'
+#' @param lat_cap,long_cap Latitude and longitude clipped to their valid ranges.
+#' @param address Output name for the address column.
+#' @param full_results Whether to retain all API fields.
+#' @param verbose Whether to display request details.
+#' @param custom_query Named list of additional API parameters.
+#'
+#' @returns
+#' A tibble with the matched address or a missing address if the download fails
+#' or the API reports an error.
+#'
+#' @noRd
 arc_reverse_geo_single <- function(
   lat_cap,
   long_cap,

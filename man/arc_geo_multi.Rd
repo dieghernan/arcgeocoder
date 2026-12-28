@@ -48,8 +48,9 @@ query has a hard API limit of 50 results.}
 \item{full_results}{A logical value indicating whether to return all
 available API fields via \code{outFields = "*"}. The default is \code{FALSE}.}
 
-\item{return_addresses}{A logical value indicating whether to include the
-input query in the output.}
+\item{return_addresses}{Set to \code{FALSE} to omit the matched address and
+other API fields when \code{full_results = FALSE}. The output always includes
+the input query and coordinates.}
 
 \item{verbose}{A logical value indicating whether to display API request
 details.}
@@ -69,14 +70,14 @@ are accepted (for example, \code{c("Cinema", "Museum")}). See \link{arc_categori
 \item{custom_query}{A named list with additional API parameters.}
 }
 \value{
-A \link[tibble:tbl_df]{tibble} with one or more matches for each query. For descriptions of the available fields, see \href{https://developers.arcgis.com/rest/geocode/api-reference/geocoding-service-output.htm}{ArcGIS REST API service output}.
+A \link[tibble:tbl_df]{tibble} with one row per match. Queries with no matches have one row with \code{NA} coordinates. For descriptions of the available fields, see \href{https://developers.arcgis.com/rest/geocode/api-reference/geocoding-service-output.htm}{ArcGIS REST API service output}.
 
 The output also includes the input arguments as columns prefixed with \code{q_}
 to help track the results.
 }
 \description{
 Converts structured address components into geographic coordinates and
-returns one or more matches for each query.
+returns up to \code{limit} matches per query.
 
 For a single-line address, use \code{\link[=arc_geo]{arc_geo()}}.
 }
